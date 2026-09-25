@@ -1,0 +1,13 @@
+#
+# One detected target point in a PointCloud
+#
+
+# position of the point in meters in the sensor frame: x forward along
+# the boresight, y right, z down
+float16 x_m
+float16 y_m
+float16 z_m
+
+# radial velocity of the point in meters/second, positive when moving
+# away from the sensor. NaN if not known
+float16 radial_velocity_m_s

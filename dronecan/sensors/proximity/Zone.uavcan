@@ -1,0 +1,20 @@
+#
+# One angular zone of a SectorScan: the nearest target seen within the zone
+#
+
+uint3 TARGET_NONE              = 0 # no target within max_range_m; the zone is clear
+uint3 TARGET_MOTION_UNKNOWN    = 1 # target present, motion unknown
+uint3 TARGET_STATIC            = 2 # target present, not moving relative to the sensor
+uint3 TARGET_APPROACHING       = 3 # target present, moving towards the sensor
+uint3 TARGET_RECEDING          = 4 # target present, moving away from the sensor
+uint3 target
+void5
+
+# distance to the nearest target in meters. If the sensor reports
+# quantised range bins this should be the near edge of the bin. Ignored
+# when target is TARGET_NONE
+float16 range_m
+
+# radial velocity of the nearest target in meters/second, positive
+# when moving away from the sensor. NaN if not known
+float16 radial_velocity_m_s

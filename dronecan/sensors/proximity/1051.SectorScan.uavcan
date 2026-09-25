@@ -1,0 +1,37 @@
+#
+# Obstacle detection from a sensor which divides its field of view
+# into adjacent horizontal zones and reports the nearest target in
+# each zone, such as a short range obstacle radar.
+#
+# Angles are in the sensor frame: 0 is the sensor boresight and angles
+# are positive clockwise when viewed from above. The mounting
+# orientation of the sensor is configured on the receiving node.
+#
+# Every zone is reported in every message, so a zone with target
+# TARGET_NONE tells the receiver that the zone is clear.
+#
+
+uavcan.Timestamp timestamp
+
+# id of this sensor within this CAN node. Use 0 for the first sensor
+uint8 sensor_id
+
+uint2 STATUS_OK            = 0 # zones contain valid data
+uint2 STATUS_NO_DATA       = 1 # sensor running but zones are not valid
+uint2 STATUS_FAULT         = 2 # sensor has reported a fault
+uint2 status
+void6
+
+# angle of the start (most anticlockwise edge) of the first zone, degrees
+float16 first_zone_start_deg
+
+# angular width of each zone, degrees. Zone n covers
+# first_zone_start_deg + n*zone_width_deg to
+# first_zone_start_deg + (n+1)*zone_width_deg
+float16 zone_width_deg
+
+# minimum and maximum detection range in meters
+float16 min_range_m
+float16 max_range_m
+
+Zone[<=16] zones

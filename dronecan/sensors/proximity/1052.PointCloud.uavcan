@@ -1,0 +1,22 @@
+#
+# Target points detected by an obstacle sensor such as a radar
+#
+# A single scan may contain more points than fit in one message. In
+# that case the scan is split over several messages which share the
+# same timestamp and scan_id, with message_index counting from 0 up to
+# message_count-1. A scan with no targets is sent as a single message
+# with no points.
+#
+
+uavcan.Timestamp timestamp
+
+# id of this sensor within this CAN node. Use 0 for the first sensor
+uint8 sensor_id
+
+# incremented for each new scan, wrapping at 255
+uint8 scan_id
+
+uint4 message_index
+uint4 message_count
+
+Point[<=16] points
